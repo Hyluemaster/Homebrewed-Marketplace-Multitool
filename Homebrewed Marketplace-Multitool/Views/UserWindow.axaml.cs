@@ -10,12 +10,17 @@ namespace Homebrewed_Marketplace_Multitool.Views;
 
 public partial class UserWindow : Window
 {
-    private readonly UserActions _userActions = new();
+    private readonly UserActions _userActions;
 
     public User? AuthenticatedUser => _userActions.CurrentUser;
 
-    public UserWindow()
+    public UserWindow() : this(new UserActions())
     {
+    }
+
+    public UserWindow(UserActions userActions)
+    {
+        _userActions = userActions ?? throw new ArgumentNullException(nameof(userActions));
         InitializeComponent();
     }
 

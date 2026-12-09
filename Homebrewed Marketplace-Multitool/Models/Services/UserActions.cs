@@ -22,7 +22,24 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
             "database=homebrewed-marketplace_general-db"
         );
 
-        public User? CurrentUser { get; private set; }
+        private User? _currentUser;
+
+        public event EventHandler? CurrentUserChanged;
+
+        public User? CurrentUser
+        {
+            get => _currentUser;
+            private set
+            {
+                if (ReferenceEquals(_currentUser, value))
+                {
+                    return;
+                }
+
+                _currentUser = value;
+                CurrentUserChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
 
         public async Task<bool> Register(
             string username,

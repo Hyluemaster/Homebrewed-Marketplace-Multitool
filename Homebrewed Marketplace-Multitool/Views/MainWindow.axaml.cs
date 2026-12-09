@@ -1,10 +1,13 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Homebrewed_Marketplace_Multitool.Models.Services;
 
 namespace Homebrewed_Marketplace_Multitool.Views;
 
 public partial class MainWindow : Window
 {
+    private readonly UserActions _userActions = new();
+
     public MainWindow()
     {
         InitializeComponent();
@@ -17,6 +20,11 @@ public partial class MainWindow : Window
 
     private void OnUserClick(object? sender, RoutedEventArgs e)
     {
-        new UserWindow().Show(this);
+        new UserWindow(_userActions).Show(this);
+    }
+
+    private void OnSerialMessengerClick(object? sender, RoutedEventArgs e)
+    {
+        new SerialMessengerWindow(_userActions).Show(this);
     }
 }
