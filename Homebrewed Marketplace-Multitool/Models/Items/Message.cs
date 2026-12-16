@@ -64,11 +64,11 @@ namespace Homebrewed_Marketplace_Multitool.Models.Items
         public override string Type => "PrivateMessage";
         public ulong Recipient_UserID { get; set; }
 
-        // Constructor for new Private Messages (that needs to be sent to the DB) (NOT IMPLEMENTED YET!)
+        // Constructor for new Private Messages (that needs to be sent to the DB)
         public PrivateMessage(ulong senderUserID, ulong recipientUserID, string message) : base(senderUserID, message)
         { Recipient_UserID = recipientUserID; }
 
-        // Constructor for loading existing Private Messages (that are already in the DB) (NOT IMPLEMENTED YET!)
+        // Constructor for loading existing Private Messages (that are already in the DB)
         public PrivateMessage(ulong id, ulong senderUserID, ulong recipientUserID, string username, string message, DateTime sentAt) : base(id, senderUserID, username, message, sentAt)
         {
             Recipient_UserID = recipientUserID;

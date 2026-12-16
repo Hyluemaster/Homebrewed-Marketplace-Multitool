@@ -23,6 +23,11 @@ public partial class MainWindow : Window
         new LockerWindows(_userActions).Show(this);
     }
 
+    private void OnPhoneClick(object? sender, RoutedEventArgs e)
+    {
+        new PhoneWindow(_userActions).Show(this);
+    }
+
     private void OnUserClick(object? sender, RoutedEventArgs e)
     {
         new UserWindow(_userActions).Show(this);
