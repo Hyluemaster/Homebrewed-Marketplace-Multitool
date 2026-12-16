@@ -1,0 +1,171 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Homebrewed_Marketplace_Multitool.ViewModels"
+        xmlns:items="using:Homebrewed_Marketplace_Multitool.Models.Items"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        x:Class="Homebrewed_Marketplace_Multitool.Views.StoreWindow"
+        x:DataType="vm:StoreViewModel"
+        Title="Store"
+        Width="1000" Height="650"
+        MinWidth="720" MinHeight="460"
+        Background="#171B22">
+    <Grid Margin="18" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Store"
+                           FontSize="26"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="Browse, upload, and download showcase programs"
+                           Foreground="#AAB4C3" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Content="Refresh"
+                    Command="{Binding RefreshProgramsCommand}"
+                    IsEnabled="{Binding CanRefreshPrograms}"
+                    VerticalAlignment="Center"
+                    Padding="14,8" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="320,6,*" ColumnSpacing="10">
+            <Border Grid.Column="0"
+                    Padding="12"
+                    CornerRadius="10"
+                    Background="#252B35">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <TextBlock Text="SHOWCASE PROGRAMS"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               LetterSpacing="1.5"
+                               Foreground="#AAB4C3" />
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Programs}"
+                             SelectedItem="{Binding SelectedProgram, Mode=TwoWay}"
+                             IsEnabled="{Binding CanRefreshPrograms}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="items:ShowcaseProgram">
+                                <Border Margin="0,0,0,7"
+                                        Padding="11"
+                                        CornerRadius="7"
+                                        Background="#303744">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding CreatorName, StringFormat='By {0}'}"
+                                                   FontSize="12"
+                                                   Foreground="#AAB4C3"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="1"
+                          ResizeDirection="Columns"
+                          ResizeBehavior="PreviousAndNext"
+                          Background="#40515D" />
+
+            <Border Grid.Column="2"
+                    Padding="18"
+                    CornerRadius="10"
+                    Background="#252B35">
+                <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="14">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding LoadedProgram.Name, FallbackValue='Select a product'}"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding LoadedProgram.CreatorName, StringFormat='Created by {0}'}"
+                                   Foreground="#AAB4C3" />
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding LoadedProgram.Description}"
+                                   TextWrapping="Wrap"
+                                   LineHeight="22" />
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock Text="Guests can download. Sign in to upload or manage your listings."
+                                   FontSize="12"
+                                   Foreground="#AAB4C3"
+                                   TextWrapping="Wrap"
+                                   IsVisible="{Binding IsGuest}"
+                                   VerticalAlignment="Center" />
+                        <Button Content="Download ZIP"
+                                Click="OnDownloadClick"
+                                IsEnabled="{Binding CanDownloadProgram}"
+                                Grid.Column="1"
+                                MinWidth="130"
+                                Padding="14,8" />
+                        <Button Grid.Column="2"
+                                Content="Delete listing"
+                                Command="{Binding DeleteProgramCommand}"
+                                IsEnabled="{Binding CanDeleteSelectedProgram}"
+                                IsVisible="{Binding CanDeleteSelectedProgram}"
+                                Padding="14,8" />
+                    </Grid>
+
+                    <Expander Grid.Row="3"
+                              Header="Upload a program"
+                              IsEnabled="{Binding CanRefreshPrograms}"
+                              IsVisible="{Binding IsLoggedIn}">
+                        <Border Margin="0,8,0,0"
+                                Padding="12"
+                                CornerRadius="8"
+                                Background="#303744">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                                  ColumnDefinitions="*,Auto"
+                                  RowSpacing="8"
+                                  ColumnSpacing="8">
+                                <TextBox Grid.ColumnSpan="2"
+                                         Text="{Binding ProgramName, Mode=TwoWay}"
+                                         PlaceholderText="Program name (up to 50 characters)"
+                                         MaxLength="50" />
+                                <TextBox Grid.Row="1"
+                                         Grid.ColumnSpan="2"
+                                         Text="{Binding ProgramDescription, Mode=TwoWay}"
+                                         PlaceholderText="Description (up to 500 characters)"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         MaxLength="500"
+                                         MinHeight="64" />
+                                <TextBlock Grid.Row="2"
+                                           Text="{Binding SelectedArchiveName}"
+                                           VerticalAlignment="Center"
+                                           Foreground="#AAB4C3"
+                                           TextTrimming="CharacterEllipsis" />
+                                <Button Grid.Row="2"
+                                        Grid.Column="1"
+                                        Content="Choose ZIP..."
+                                        Click="OnChooseArchiveClick" />
+                                <Button Grid.Row="3"
+                                        Grid.Column="1"
+                                        Content="Upload program"
+                                        Command="{Binding UploadProgramCommand}"
+                                        IsEnabled="{Binding CanUploadProgram}"
+                                        MinWidth="130"
+                                        Padding="14,8" />
+                            </Grid>
+                        </Border>
+                    </Expander>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding StatusMessage}"
+                   FontSize="12"
+                   Foreground="#AAB4C3"
+                   TextTrimming="CharacterEllipsis" />
+    </Grid>
+</Window>

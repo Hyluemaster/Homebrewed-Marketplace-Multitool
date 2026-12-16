@@ -42,4 +42,9 @@ public partial class MainWindow : Window
     {
         new BlackboardWindow(_userActions).Show(this);
     }
+
+    private void OnStoreClick(object? sender, RoutedEventArgs e)
+    {
+        new StoreWindow(_userActions).Show(this);
+    }
 }
