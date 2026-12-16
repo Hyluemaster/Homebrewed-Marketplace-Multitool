@@ -5,7 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Homebrewed_Marketplace_Multitool.Models.Items;
 using Homebrewed_Marketplace_Multitool.Models.Services;
-using MySqlConnector;
+using Homebrewed_Marketplace_Multitool.Persistence;
+using Homebrewed_Marketplace_Multitool.Persistence.Repositories;
 
 namespace Homebrewed_Marketplace_Multitool.Models.Modules
 {
@@ -13,7 +14,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
     {
         private static readonly TimeSpan PollingInterval = TimeSpan.FromSeconds(2);
         private readonly UserActions _userActions;
-        private bool isGuest;
+        private readonly SerialMessengerRepository _repository;
 
         public Database DB { get; }
 
@@ -23,7 +24,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
 
             _userActions = userActions;
             DB = userActions.DB;
-            isGuest = userActions.CurrentUser is null;
+            _repository = new SerialMessengerRepository(DB);
         }
 
         public async IAsyncEnumerable<SerialMessage> RecieveMessage(
@@ -33,32 +34,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
 
             while (true)
             {
-                var newMessages = new List<SerialMessage>();
-                await using (var connection = await DB.OpenConnectionAsync(cancellationToken))
-                await using (var command = new MySqlCommand(
-                    "SELECT m.MID, m.UID, COALESCE(u.Nickname, u.Username) AS DisplayName, " +
-                    "u.Username AS Username, m.Message, m.SentAt " +
-                    "FROM messages m " +
-                    "INNER JOIN students u ON m.UID = u.UID " +
-                    "WHERE m.MID > @lastMessageId " +
-                    "ORDER BY m.MID ASC",
-                    connection
-                ))
-                {
-                    command.Parameters.AddWithValue("@lastMessageId", lastMessageId);
-                    await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-                    while (await reader.ReadAsync(cancellationToken))
-                    {
-                        newMessages.Add(new SerialMessage(
-                            Convert.ToUInt64(reader["MID"]),
-                            Convert.ToUInt64(reader["UID"]),
-                            reader.GetString("DisplayName"),
-                            reader.GetString("Username"),
-                            reader.GetString("Message"),
-                            reader.GetDateTime("SentAt")
-                        ));
-                    }
-                }
+                var newMessages = await _repository.LoadMessagesAfter(lastMessageId, cancellationToken);
 
                 foreach (var message in newMessages)
                 {
@@ -77,21 +53,11 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
             var currentUser = _userActions.CurrentUser;
             if (currentUser is null)
             {
-                isGuest = true;
                 throw new UnauthorizedAccessException("A user must be logged in to send messages.");
             }
-            isGuest = false;
 
             var outgoingMessage = new SerialMessage(currentUser.Id, message);
-            await using var connection = await DB.OpenConnectionAsync(cancellationToken);
-            await using var command = new MySqlCommand(
-                "INSERT INTO messages (UID, Message) VALUES (@userId, @message)",
-                connection
-            );
-            command.Parameters.AddWithValue("@userId", outgoingMessage.Sender_UserID);
-            command.Parameters.AddWithValue("@message", outgoingMessage.Message);
-
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            await _repository.AddMessage(outgoingMessage, cancellationToken);
         }
     }
 }

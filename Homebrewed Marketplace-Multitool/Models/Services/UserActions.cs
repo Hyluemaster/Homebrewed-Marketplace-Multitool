@@ -5,8 +5,9 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Homebrewed_Marketplace_Multitool.Models.Items;
+using Homebrewed_Marketplace_Multitool.Persistence;
+using Homebrewed_Marketplace_Multitool.Persistence.Repositories;
 using Isopoh.Cryptography.Argon2;
-using MySqlConnector;
 
 namespace Homebrewed_Marketplace_Multitool.Models.Services
 {
@@ -14,13 +15,9 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
     {
         private const int SaltLength = 16;
         private const int HashLength = 32;
+        private readonly UserRepository _userRepository;
 
-        public Database DB = new Database(
-            "server=localhost;" +
-            "user=root;" +
-            "password=;" +
-            "database=homebrewed-marketplace_general-db"
-        );
+        public Database DB { get; }
 
         private User? _currentUser;
 
@@ -41,6 +38,12 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
             }
         }
 
+        public UserActions(Database? database = null)
+        {
+            DB = database ?? new Database();
+            _userRepository = new UserRepository(DB);
+        }
+
         public async Task<bool> Register(
             string username,
             string password,
@@ -54,15 +57,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
             }
 
             var passwordHash = HashPassword(password);
-            await using var connection = await DB.OpenConnectionAsync(cancellationToken);
-            await using var command = new MySqlCommand(
-                "INSERT INTO students (Username, Password) VALUES (@username, @password)",
-                connection
-            );
-            command.Parameters.AddWithValue("@username", username);
-            command.Parameters.AddWithValue("@password", passwordHash);
-
-            return await command.ExecuteNonQueryAsync(cancellationToken) == 1;
+            return await _userRepository.Register(username, passwordHash, cancellationToken);
         }
 
         public async Task<User?> LogIn(
@@ -74,25 +69,16 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
             ArgumentNullException.ThrowIfNull(password);
             CurrentUser = null;
 
-            await using var connection = await DB.OpenConnectionAsync(cancellationToken);
-            await using var command = new MySqlCommand(
-                "SELECT UID, Username, Nickname, Password, `Group` " +
-                "FROM students WHERE Username = @username LIMIT 1",
-                connection
-            );
-            command.Parameters.AddWithValue("@username", username);
-
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            if (!await reader.ReadAsync(cancellationToken))
+            var userRecord = await _userRepository.FindByUsername(username, cancellationToken);
+            if (userRecord is null)
             {
                 return null;
             }
 
-            var storedHash = reader.GetString("Password");
             var passwordBytes = Encoding.UTF8.GetBytes(password);
             try
             {
-                if (!Argon2.Verify(storedHash, passwordBytes))
+                if (!Argon2.Verify(userRecord.PasswordHash, passwordBytes))
                 {
                     return null;
                 }
@@ -102,19 +88,11 @@ namespace Homebrewed_Marketplace_Multitool.Models.Services
                 CryptographicOperations.ZeroMemory(passwordBytes);
             }
 
-            var storedUsername = reader.GetString("Username");
-            var nickname = reader.IsDBNull(reader.GetOrdinal("Nickname"))
-                ? storedUsername
-                : reader.GetString("Nickname");
-            var group = reader.IsDBNull(reader.GetOrdinal("Group"))
-                ? null
-                : reader.GetString("Group");
-
             CurrentUser = new User(
-                Convert.ToUInt64(reader["UID"]),
-                nickname,
-                storedUsername,
-                group
+                userRecord.Id,
+                userRecord.DisplayName,
+                userRecord.Username,
+                userRecord.Group
             );
             return CurrentUser;
         }

@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text;
 using Homebrewed_Marketplace_Multitool.Models.Items;
+using Homebrewed_Marketplace_Multitool.Persistence;
 using MySqlConnector;
 
 namespace Homebrewed_Marketplace_Multitool.Models.Modules
@@ -11,47 +10,14 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
     {
         public ulong UserId { get; }
 
-        public Locker(ulong userId)
+        public Locker(ulong userId, Database? database = null) : base(database)
         {
             UserId = userId;
         }
 
         public override void LoadBooks()
         {
-            var books = new List<Book>();
-            using var connection = DB.CreateConnection();
-            connection.Open();
-            using var command = new MySqlCommand(
-                "SELECT id, filename, file_content, owner FROM books " +
-                "WHERE @userId = 0 OR owner = @userId",
-                connection
-            );
-            command.Parameters.AddWithValue("@userId", UserId);
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                var name = reader.GetString("filename");
-                var contentValue = reader["file_content"];
-                var content = contentValue switch
-                {
-                    byte[] bytes => bytes,
-                    string text => Encoding.UTF8.GetBytes(text),
-                    DBNull => null,
-                    _ => throw new InvalidDataException(
-                        $"The file_content for book '{name}' is not stored as binary or text data.")
-                };
-                ulong? ownerId = reader.IsDBNull(reader.GetOrdinal("owner"))
-                    ? null
-                    : Convert.ToUInt64(reader["owner"]);
-                books.Add(new Book(
-                    Convert.ToUInt64(reader["id"]),
-                    name,
-                    content,
-                    ownerId
-                ));
-            }
-
-            Books = books;
+            Books = BookRepository.LoadLockerBooks(UserId);
         }
 
         public override List<string> AddBook(Book book)
@@ -61,7 +27,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
 
             try
             {
-                InsertBook(book, UserId);
+                BookRepository.AddLockerBook(book, UserId);
                 Books.Add(book);
                 return ["OK", ""];
             }
@@ -73,56 +39,12 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
 
         public Book? GetBookFromLocker(ulong bookId)
         {
-            using var connection = DB.CreateConnection();
-            connection.Open();
-            using var command = new MySqlCommand(
-                "SELECT id, filename, file_content, owner FROM books " +
-                "WHERE id = @bookId AND (@userId = 0 OR owner = @userId) LIMIT 1",
-                connection
-            );
-            command.Parameters.AddWithValue("@bookId", bookId);
-            command.Parameters.AddWithValue("@userId", UserId);
-
-            using var reader = command.ExecuteReader();
-            if (!reader.Read())
-            {
-                return null;
-            }
-
-            var name = reader.GetString("filename");
-            var contentValue = reader["file_content"];
-            var content = contentValue switch
-            {
-                byte[] bytes => bytes,
-                string text => Encoding.UTF8.GetBytes(text),
-                DBNull => null,
-                _ => throw new InvalidDataException(
-                    $"The file_content for book '{name}' is not stored as binary or text data.")
-            };
-            ulong? ownerId = reader.IsDBNull(reader.GetOrdinal("owner"))
-                ? null
-                : Convert.ToUInt64(reader["owner"]);
-
-            return new Book(
-                Convert.ToUInt64(reader["id"]),
-                name,
-                content,
-                ownerId
-            );
+            return BookRepository.GetLockerBook(bookId, UserId);
         }
 
         public bool DeleteBook(ulong bookId)
         {
-            using var connection = DB.CreateConnection();
-            connection.Open();
-            using var command = new MySqlCommand(
-                "DELETE FROM books WHERE id = @bookId AND (@userId = 0 OR owner = @userId)",
-                connection
-            );
-            command.Parameters.AddWithValue("@bookId", bookId);
-            command.Parameters.AddWithValue("@userId", UserId);
-
-            if (command.ExecuteNonQuery() != 1)
+            if (!BookRepository.DeleteLockerBook(bookId, UserId))
             {
                 return false;
             }

@@ -3,78 +3,34 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Homebrewed_Marketplace_Multitool.Models.Items;
-using Homebrewed_Marketplace_Multitool.Models.Services;
+using Homebrewed_Marketplace_Multitool.Persistence;
+using Homebrewed_Marketplace_Multitool.Persistence.Repositories;
 using MySqlConnector;
 
 namespace Homebrewed_Marketplace_Multitool.Models.Modules
 {
     public class Library
     {
-        public Database DB = new Database(
-            "server=localhost;" +
-            "user=root;" +
-            "password=;" +
-            "database=homebrewed-marketplace_general-db"
-        );
+        public Database DB { get; }
+        protected BookRepository BookRepository { get; }
         public List<Book> Books { get; protected set; } = new List<Book>();
 
-        public Library()
+        public Library(Database? database = null)
         {
+            DB = database ?? new Database();
+            BookRepository = new BookRepository(DB);
         }
 
         public virtual void LoadBooks()
         {
-            var books = new List<Book>();
-            using var connection = DB.CreateConnection();
-            connection.Open();
-            using var command = new MySqlCommand(
-                "SELECT id, filename, file_content, owner FROM books " +
-                "WHERE owner = 0 OR owner IS NULL",
-                connection
-            );
-            using var response = command.ExecuteReader();
-            while (response.Read())
-            {
-                var id = response.GetUInt64("id");
-                var name = response.GetString("filename");
-                var contentValue = response["file_content"];
-                var content = contentValue switch
-                {
-                    byte[] bytes => bytes,
-                    string text => Encoding.UTF8.GetBytes(text),
-                    DBNull => null,
-                    _ => throw new InvalidDataException(
-                        $"The file_content for book '{name}' is not stored as binary or text data.")
-                };
-                ulong? ownerId = response.IsDBNull(response.GetOrdinal("owner"))
-                    ? null
-                    : Convert.ToUInt64(response["owner"]);
-                books.Add(new Book(id, name, content, ownerId));
-            }
-
-            Books = books;
+            Books = BookRepository.LoadLibraryBooks();
         }
 
         public virtual List<string> AddBook(Book book)
         {
-            ArgumentNullException.ThrowIfNull(book);
-            book.OwnerId = null;
-
             try
             {
-                InsertBook(book, DBNull.Value);
-            }
-            catch (MySqlException exception) when (exception.Number == 1048)
-            {
-                book.OwnerId = 0;
-                try
-                {
-                    InsertBook(book, 0UL);
-                }
-                catch (MySqlException fallbackException)
-                {
-                    return ["Error", $"Error occurred while adding {book.Name}: {fallbackException.Message}"];
-                }
+                BookRepository.AddLibraryBook(book);
             }
             catch (MySqlException exception)
             {
@@ -93,18 +49,7 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
             {
                 try
                 {
-                    using var connection = DB.CreateConnection();
-                    connection.Open();
-                    using var command = new MySqlCommand(
-                        "UPDATE books SET filename = @filename, file_content = @file_content " +
-                        "WHERE id = @id",
-                        connection
-                    );
-                    command.Parameters.AddWithValue("@id", book.Id);
-                    command.Parameters.AddWithValue("@filename", book.Name);
-                    command.Parameters.Add("@file_content", MySqlDbType.LongBlob).Value =
-                        book.Content is null ? DBNull.Value : book.Content;
-                    command.ExecuteNonQuery();
+                    BookRepository.UpdateBook(book);
                     existingBook.Name = book.Name;
                     existingBook.Content = book.Content;
                     return ["OK", ""];
@@ -128,14 +73,11 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
             {
                 try
                 {
-                    using var connection = DB.CreateConnection();
-                    connection.Open();
-                    using var command = new MySqlCommand(
-                        "DELETE FROM books WHERE id = @id",
-                        connection
-                    );
-                    command.Parameters.AddWithValue("@id", id);
-                    command.ExecuteNonQuery();
+                    if (!BookRepository.DeleteLibraryBook(id))
+                    {
+                        return ["Error", "Book not found."];
+                    }
+
                     Books.Remove(book);
                     return ["OK", ""];
                 }
@@ -189,22 +131,5 @@ namespace Homebrewed_Marketplace_Multitool.Models.Modules
             return "#808080"; // Default color for files with no extensions.
         }
 
-        protected void InsertBook(Book book, object ownerId)
-        {
-            using var connection = DB.CreateConnection();
-            connection.Open();
-            using var command = new MySqlCommand(
-                "INSERT INTO books (filename, file_content, owner) " +
-                "VALUES (@filename, @file_content, @owner)",
-                connection
-            );
-            command.Parameters.AddWithValue("@filename", book.Name);
-            command.Parameters.Add("@file_content", MySqlDbType.LongBlob).Value =
-                book.Content is null ? DBNull.Value : book.Content;
-            command.Parameters.AddWithValue("@owner", ownerId);
-            command.ExecuteNonQuery();
-            using var idCommand = new MySqlCommand("SELECT LAST_INSERT_ID()", connection);
-            book.Id = Convert.ToUInt64(idCommand.ExecuteScalar());
-        }
     }
 }
