@@ -18,6 +18,11 @@ public partial class MainWindow : Window
         new LibraryWindow().Show(this);
     }
 
+    private void OnLockerClick(object? sender, RoutedEventArgs e)
+    {
+        new LockerWindows(_userActions).Show(this);
+    }
+
     private void OnUserClick(object? sender, RoutedEventArgs e)
     {
         new UserWindow(_userActions).Show(this);

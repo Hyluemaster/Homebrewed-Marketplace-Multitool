@@ -51,7 +51,8 @@
             <Button Content="Locker"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
-                Width="230" Height="82" />
+                Width="230" Height="82"
+                Click="OnLockerClick" />
             <Button Content="Blackboard"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"

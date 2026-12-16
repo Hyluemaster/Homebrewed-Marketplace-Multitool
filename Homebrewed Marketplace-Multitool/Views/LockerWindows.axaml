@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Homebrewed_Marketplace_Multitool.ViewModels"
+        xmlns:items="using:Homebrewed_Marketplace_Multitool.Models.Items"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="Homebrewed_Marketplace_Multitool.Views.LockerWindows"
+        x:DataType="vm:LockerViewModel"
+        Title="Locker"
+        Width="1100" Height="700" MinWidth="760" MinHeight="480"
+        Background="#708090">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <StackPanel Spacing="3">
+                <TextBlock Text="My Locker" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="Your books and files"
+                           Foreground="#E1E7EC" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Content="Refresh"
+                    Command="{Binding RefreshCommand}"
+                    VerticalAlignment="Center"
+                    Padding="14,8" />
+            <Button Grid.Column="2"
+                    Content="Add file"
+                    Click="OnAddBookClick"
+                    IsEnabled="{Binding CanAccessLocker}"
+                    VerticalAlignment="Center"
+                    Padding="14,8" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,6,*" ColumnSpacing="10">
+            <Border Grid.Column="0" Padding="12" CornerRadius="10" Background="#52616B">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                    <TextBlock Text="LOCKER" FontSize="12" FontWeight="Bold"
+                               LetterSpacing="1.5" Foreground="#E1E7EC" />
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Books}"
+                             SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="items:Book">
+                                <Border Width="104" Height="190" Margin="5"
+                                        Padding="10" CornerRadius="5"
+                                        Background="#708090"
+                                        BorderBrush="#AAB7C2" BorderThickness="1">
+                                    <Grid RowDefinitions="Auto,*,Auto">
+                                        <TextBlock Text="{Binding Type}"
+                                                   FontSize="10" FontWeight="Bold"
+                                                   Foreground="White" />
+                                        <TextBlock Grid.Row="1" Text="{Binding Name}"
+                                                   FontSize="13" FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="White" />
+                                        <TextBlock Grid.Row="2" Text="{Binding Id, StringFormat='#{0}'}"
+                                                   FontSize="10" HorizontalAlignment="Right"
+                                                   Foreground="White" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border Grid.Row="2" Height="12" CornerRadius="3"
+                            Background="#AAB7C2" BorderBrush="#D5DDE3" BorderThickness="1" />
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns"
+                          ResizeBehavior="PreviousAndNext" Background="#40515D" />
+
+            <Border Grid.Column="2" Padding="16" CornerRadius="10" Background="#52616B">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding SelectedBook.Name}"
+                                   FontSize="20" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="Read-only preview · source files are never executed"
+                                   FontSize="12" Foreground="#E1E7EC" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Auto">
+                        <TextBox Text="{Binding PreviewText}"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 TextWrapping="NoWrap"
+                                 FontFamily="monospace"
+                                 FontSize="13"
+                                 Padding="12"
+                                 Background="#3E4B54"
+                                 Foreground="White"
+                                 BorderThickness="0" />
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                                Spacing="8" HorizontalAlignment="Right">
+                        <Button Content="Download"
+                                Click="OnDownloadBookClick"
+                                IsEnabled="{Binding HasSelectedBook}" />
+                        <Button Content="Delete"
+                                Command="{Binding DeleteBookCommand}"
+                                CommandParameter="{Binding SelectedBook}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}"
+                   FontSize="12" Foreground="#F2F5F7"
+                   TextTrimming="CharacterEllipsis" />
+    </Grid>
+</Window>
