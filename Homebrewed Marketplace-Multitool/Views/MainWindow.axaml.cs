@@ -27,4 +27,9 @@ public partial class MainWindow : Window
     {
         new SerialMessengerWindow(_userActions).Show(this);
     }
+
+    private void OnBlackboardClick(object? sender, RoutedEventArgs e)
+    {
+        new BlackboardWindow(_userActions).Show(this);
+    }
 }

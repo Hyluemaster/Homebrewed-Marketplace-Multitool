@@ -55,7 +55,8 @@
             <Button Content="Blackboard"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
-                Width="230" Height="82" />
+                Width="230" Height="82"
+                Click="OnBlackboardClick" />
             <Button Content="Playground"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"

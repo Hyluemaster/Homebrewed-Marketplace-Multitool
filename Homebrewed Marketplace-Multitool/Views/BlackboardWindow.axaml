@@ -1,0 +1,137 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Homebrewed_Marketplace_Multitool.ViewModels"
+        xmlns:items="using:Homebrewed_Marketplace_Multitool.Models.Items"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="Homebrewed_Marketplace_Multitool.Views.BlackboardWindow"
+        x:DataType="vm:BlackboardViewModel"
+        Title="Blackboard"
+        Width="1000" Height="700"
+        MinWidth="760" MinHeight="520"
+        Background="#171B22">
+    <Grid Margin="18" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="3">
+                <TextBlock Text="Blackboard" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#AAB4C3" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Content="Refresh"
+                    Command="{Binding LoadBlackboardCommand}"
+                    VerticalAlignment="Center"
+                    Padding="14,8" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="300,*" ColumnSpacing="12">
+            <Border Grid.Column="0" Padding="12" CornerRadius="8" Background="#252B35">
+                <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                    <TextBlock Text="POSTS" FontSize="12" FontWeight="Bold"
+                               LetterSpacing="1.5" Foreground="#AAB4C3" />
+                    <ListBox x:Name="PostsList"
+                             Grid.Row="1"
+                             ItemsSource="{Binding Posts}"
+                             SelectedItem="{Binding SelectedPost, Mode=TwoWay}"
+                             SelectionChanged="OnPostSelectionChanged"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="items:BlackboardPost">
+                                <Border Padding="10,9" Margin="0,0,0,6"
+                                        Background="#1C2129" CornerRadius="6">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Padding="16" CornerRadius="8" Background="#1C2129">
+                <Grid RowDefinitions="*,Auto" RowSpacing="12">
+                    <ScrollViewer Grid.Row="0"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Select a post to read it and its comments."
+                                       IsVisible="{Binding !HasLoadedPost}" />
+                            <StackPanel IsVisible="{Binding HasLoadedPost}"
+                                        Spacing="10">
+                                <TextBlock Text="{Binding LoadedPost.Name}"
+                                           FontSize="22" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" />
+                                <TextBox Text="{Binding SelectedPostContent}"
+                                         IsReadOnly="True"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         MinHeight="110"
+                                         Padding="10"
+                                         Background="#252B35"
+                                         BorderThickness="0" />
+                                <TextBlock Text="COMMENTS" FontSize="12" FontWeight="Bold"
+                                           LetterSpacing="1.5" Foreground="#AAB4C3" />
+                                <ItemsControl ItemsSource="{Binding Comments}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="items:BlackboardComment">
+                                            <Border Padding="10" Margin="0,0,0,6"
+                                                    Background="#252B35" CornerRadius="6">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{Binding AuthorLabel}"
+                                                               FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Content}"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="10">
+                        <StackPanel IsVisible="{Binding CanShowCommentForm}" Spacing="8">
+                            <TextBox Text="{Binding CommentContent, Mode=TwoWay}"
+                                     PlaceholderText="Write a comment..."
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     MinHeight="54"
+                                     MaxLength="10000" />
+                            <Button Content="Add comment"
+                                    Command="{Binding AddCommentCommand}"
+                                    HorizontalAlignment="Right"
+                                    Padding="14,8" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="1"
+                                   Text="Sign in to create posts or comment."
+                                   IsVisible="{Binding IsGuest}"
+                                   Foreground="#AAB4C3"
+                                   FontSize="12" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Padding="12" CornerRadius="8" Background="#252B35"
+                IsVisible="{Binding IsLoggedIn}">
+            <Grid ColumnDefinitions="220,*,Auto" ColumnSpacing="10">
+                <TextBox Text="{Binding PostTitle, Mode=TwoWay}"
+                         PlaceholderText="Post title"
+                         MaxLength="255"
+                         VerticalContentAlignment="Center" />
+                <TextBox Grid.Column="1"
+                         Text="{Binding PostContent, Mode=TwoWay}"
+                         PlaceholderText="Write your post..."
+                         MaxLength="10000"
+                         VerticalContentAlignment="Center" />
+                <Button Grid.Column="2"
+                        Content="Create post"
+                        Command="{Binding CreatePostCommand}"
+                        Padding="14,8" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
