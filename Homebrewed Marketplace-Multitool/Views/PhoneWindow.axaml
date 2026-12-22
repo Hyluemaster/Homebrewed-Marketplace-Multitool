@@ -10,34 +10,37 @@
         Title="Phone"
         Width="1050" Height="700"
         MinWidth="760" MinHeight="480"
-        Background="#171B22">
+        Foreground="{DynamicResource MPText}"
+        BorderBrush="{DynamicResource MPPhoneLine}"
+        BorderThickness="1"
+        Background="{DynamicResource MPPhonePage}">
     <Grid Margin="16" RowDefinitions="Auto,*,Auto" RowSpacing="12">
         <StackPanel Spacing="4">
             <TextBlock Text="Phone"
                        FontSize="26"
                        FontWeight="SemiBold" />
             <TextBlock Text="Private conversations"
-                       Foreground="#AAB4C3" />
+                       Foreground="{DynamicResource MPMuted}" />
         </StackPanel>
 
         <Grid Grid.Row="1" ColumnDefinitions="300,6,*" ColumnSpacing="10">
-            <Border Grid.Column="0"
+            <Border BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Grid.Column="0"
                     Padding="12"
                     CornerRadius="10"
-                    Background="#252B35">
+                    Background="{DynamicResource MPPhonePanel}">
                 <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="10">
                     <TextBlock Text="PEOPLE"
                                FontSize="12"
                                FontWeight="Bold"
                                LetterSpacing="1.5"
-                               Foreground="#AAB4C3" />
+                               Foreground="{DynamicResource MPMuted}" />
 
                     <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                        <TextBox Text="{Binding SearchText, Mode=TwoWay}"
+                        <TextBox Background="{DynamicResource MPPhonePanel}" BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Text="{Binding SearchText, Mode=TwoWay}"
                                  PlaceholderText="Search by username..."
                                  MaxLength="100"
                                  VerticalContentAlignment="Center" />
-                        <Button Grid.Column="1"
+                        <Button Classes="mpPhone" Grid.Column="1"
                                 Content="Search"
                                 Command="{Binding SearchUsersCommand}"
                                 IsEnabled="{Binding CanSearchUsers}" />
@@ -46,20 +49,20 @@
                     <TextBlock Grid.Row="2"
                                Text="{Binding PeopleListTitle}"
                                FontWeight="SemiBold"
-                               Foreground="#AAB4C3" />
+                               Foreground="{DynamicResource MPMuted}" />
 
-                    <ListBox Grid.Row="3"
+                    <ListBox BorderBrush="{DynamicResource MPPhoneLine}" Grid.Row="3"
                              ItemsSource="{Binding DisplayedUsers}"
                              SelectedItem="{Binding SelectedContact, Mode=TwoWay}"
                              IsEnabled="{Binding CanRefreshContacts}"
-                             Background="Transparent"
-                             BorderThickness="0"
+                             Background="{DynamicResource MPPhonePanel}"
+                             BorderThickness="1"
                              ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="items:User">
-                                <Border Margin="0,0,0,6"
+                                <Border BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Margin="0,0,0,6"
                                         Padding="10"
-                                        Background="#303744"
+                                        Background="{DynamicResource MPPhoneCard}"
                                         CornerRadius="7">
                                     <StackPanel Spacing="3">
                                         <TextBlock Text="{Binding Name}"
@@ -67,14 +70,14 @@
                                                    TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{Binding Username}"
                                                    FontSize="12"
-                                                   Foreground="#AAB4C3" />
+                                                   Foreground="{DynamicResource MPMuted}" />
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
 
-                    <Button Grid.Row="4"
+                    <Button Classes="mpPhone" Grid.Row="4"
                             Content="Refresh contacts"
                             Command="{Binding RefreshContactsCommand}"
                             IsEnabled="{Binding CanRefreshContacts}"
@@ -85,12 +88,12 @@
             <GridSplitter Grid.Column="1"
                           ResizeDirection="Columns"
                           ResizeBehavior="PreviousAndNext"
-                          Background="#40515D" />
+                          Background="{DynamicResource MPPhoneLine}" />
 
-            <Border Grid.Column="2"
+            <Border BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Grid.Column="2"
                     Padding="16"
                     CornerRadius="10"
-                    Background="#252B35">
+                    Background="{DynamicResource MPPhonePanel}">
                 <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
                     <StackPanel Spacing="3">
                         <TextBlock Text="{Binding SelectedContact.Name, FallbackValue='Select a conversation'}"
@@ -99,19 +102,19 @@
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{Binding SelectedContact.Username}"
                                    FontSize="12"
-                                   Foreground="#AAB4C3" />
+                                   Foreground="{DynamicResource MPMuted}" />
                     </StackPanel>
 
-                    <ListBox Grid.Row="1"
+                    <ListBox BorderBrush="{DynamicResource MPPhoneLine}" Grid.Row="1"
                              ItemsSource="{Binding Messages}"
-                             Background="Transparent"
-                             BorderThickness="0"
+                             Background="{DynamicResource MPPhonePanel}"
+                             BorderThickness="1"
                              ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="items:PrivateMessage">
-                                <Border Margin="0,0,0,8"
+                                <Border BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Margin="0,0,0,8"
                                         Padding="12"
-                                        Background="#303744"
+                                        Background="{DynamicResource MPPhoneCard}"
                                         CornerRadius="8">
                                     <TextBlock Text="{Binding FormattedText}"
                                                TextWrapping="Wrap" />
@@ -120,17 +123,17 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
 
-                    <Border Grid.Row="2"
+                    <Border BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Grid.Row="2"
                             Padding="10"
                             CornerRadius="8"
-                            Background="#303744"
+                            Background="{DynamicResource MPPhoneCard}"
                             IsEnabled="{Binding CanComposeMessage}">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                            <TextBox Text="{Binding MessageText, Mode=TwoWay}"
+                            <TextBox Background="{DynamicResource MPPhonePanel}" BorderThickness="1" BorderBrush="{DynamicResource MPPhoneLine}" Text="{Binding MessageText, Mode=TwoWay}"
                                      PlaceholderText="Write a message..."
                                      MaxLength="2000"
                                      VerticalContentAlignment="Center" />
-                            <Button Grid.Column="1"
+                            <Button Classes="mpPhone" Grid.Column="1"
                                     Content="Send"
                                     MinWidth="84"
                                     Command="{Binding SendMessageCommand}"
@@ -144,7 +147,7 @@
         <TextBlock Grid.Row="2"
                    Text="{Binding StatusMessage}"
                    FontSize="12"
-                   Foreground="#AAB4C3"
+                   Foreground="{DynamicResource MPMuted}"
                    TextTrimming="CharacterEllipsis" />
     </Grid>
 </Window>

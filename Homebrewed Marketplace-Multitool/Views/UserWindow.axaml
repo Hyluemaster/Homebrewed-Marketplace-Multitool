@@ -4,27 +4,30 @@
         Title="Account"
         Width="480" Height="520"
         MinWidth="420" MinHeight="460"
-        Background="#171B22">
+        Foreground="{DynamicResource MPText}"
+        BorderBrush="{DynamicResource MPUserLine}"
+        BorderThickness="1"
+        Background="{DynamicResource MPUserPage}">
     <Grid Margin="24" RowDefinitions="Auto,*,Auto" RowSpacing="16">
         <StackPanel Spacing="4">
             <TextBlock Text="Your account" FontSize="26" FontWeight="SemiBold" />
             <TextBlock Text="Log in or create an account."
-                       Foreground="#AAB4C3" />
+                       Foreground="{DynamicResource MPMuted}" />
         </StackPanel>
 
-        <TabControl x:Name="AuthTabs" Grid.Row="1">
+        <TabControl Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="AuthTabs" Grid.Row="1">
             <TabItem Header="Log in">
-                <Border Padding="18" Background="#252B35" CornerRadius="8">
+                <Border BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" Padding="18" Background="{DynamicResource MPUserPanel}" CornerRadius="8">
                     <StackPanel Spacing="12">
                         <TextBlock Text="Welcome back" FontSize="18" FontWeight="SemiBold" />
-                        <TextBox x:Name="LoginUsernameBox"
+                        <TextBox Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="LoginUsernameBox"
                                  PlaceholderText="Username"
                                  MaxLength="64" />
-                        <TextBox x:Name="LoginPasswordBox"
+                        <TextBox Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="LoginPasswordBox"
                                  PlaceholderText="Password"
                                  PasswordChar="*"
                                  MaxLength="30" />
-                        <Button Content="Log in"
+                        <Button Classes="mpUser" Content="Log in"
                                 HorizontalAlignment="Stretch"
                                 Padding="12,9"
                                 Click="OnLoginClick" />
@@ -32,25 +35,25 @@
                 </Border>
             </TabItem>
             <TabItem Header="Register">
-                <Border Padding="18" Background="#252B35" CornerRadius="8">
+                <Border BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" Padding="18" Background="{DynamicResource MPUserPanel}" CornerRadius="8">
                     <StackPanel Spacing="12">
                         <TextBlock Text="Create an account" FontSize="18" FontWeight="SemiBold" />
-                        <TextBox x:Name="RegisterUsernameBox"
+                        <TextBox Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="RegisterUsernameBox"
                                  PlaceholderText="Username"
                                  MaxLength="64" />
-                        <TextBox x:Name="RegisterPasswordBox"
+                        <TextBox Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="RegisterPasswordBox"
                                  PlaceholderText="Password"
                                  PasswordChar="*"
                                  MaxLength="30" />
-                        <TextBox x:Name="ConfirmPasswordBox"
+                        <TextBox Background="{DynamicResource MPUserPanel}" BorderThickness="1" BorderBrush="{DynamicResource MPUserLine}" x:Name="ConfirmPasswordBox"
                                  PlaceholderText="Confirm password"
                                  PasswordChar="*"
                                  MaxLength="30" />
                         <TextBlock Text="3–30 characters; include uppercase, lowercase, a number, and a symbol."
                                    FontSize="12"
-                                   Foreground="#AAB4C3"
+                                   Foreground="{DynamicResource MPMuted}"
                                    TextWrapping="Wrap" />
-                        <Button Content="Create account"
+                        <Button Classes="mpUser" Content="Create account"
                                 HorizontalAlignment="Stretch"
                                 Padding="12,9"
                                 Click="OnRegisterClick" />
@@ -63,6 +66,6 @@
                    Grid.Row="2"
                    MinHeight="20"
                    TextWrapping="Wrap"
-                   Foreground="#AAB4C3" />
+                   Foreground="{DynamicResource MPMuted}" />
     </Grid>
 </Window>

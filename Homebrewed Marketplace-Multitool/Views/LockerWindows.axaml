@@ -9,20 +9,23 @@
         x:DataType="vm:LockerViewModel"
         Title="Locker"
         Width="1100" Height="700" MinWidth="760" MinHeight="480"
-        Background="#708090">
+        Foreground="{DynamicResource MPText}"
+        BorderBrush="{DynamicResource MPLockerLine}"
+        BorderThickness="1"
+        Background="{DynamicResource MPLockerPage}">
     <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="12">
         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
             <StackPanel Spacing="3">
                 <TextBlock Text="My Locker" FontSize="26" FontWeight="SemiBold" />
                 <TextBlock Text="Your books and files"
-                           Foreground="#E1E7EC" />
+                           Foreground="{DynamicResource MPMuted}" />
             </StackPanel>
-            <Button Grid.Column="1"
+            <Button Classes="mpLocker" Grid.Column="1"
                     Content="Refresh"
                     Command="{Binding RefreshCommand}"
                     VerticalAlignment="Center"
                     Padding="14,8" />
-            <Button Grid.Column="2"
+            <Button Classes="mpLocker" Grid.Column="2"
                     Content="Add file"
                     Click="OnAddBookClick"
                     IsEnabled="{Binding CanAccessLocker}"
@@ -31,15 +34,15 @@
         </Grid>
 
         <Grid Grid.Row="1" ColumnDefinitions="*,6,*" ColumnSpacing="10">
-            <Border Grid.Column="0" Padding="12" CornerRadius="10" Background="#52616B">
+            <Border BorderThickness="1" BorderBrush="{DynamicResource MPLockerLine}" Grid.Column="0" Padding="12" CornerRadius="10" Background="{DynamicResource MPLockerPanel}">
                 <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
                     <TextBlock Text="LOCKER" FontSize="12" FontWeight="Bold"
-                               LetterSpacing="1.5" Foreground="#E1E7EC" />
-                    <ListBox Grid.Row="1"
+                               LetterSpacing="1.5" Foreground="{DynamicResource MPMuted}" />
+                    <ListBox BorderBrush="{DynamicResource MPLockerLine}" Grid.Row="1"
                              ItemsSource="{Binding Books}"
                              SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
-                             Background="Transparent"
-                             BorderThickness="0"
+                             Background="{DynamicResource MPLockerPanel}"
+                             BorderThickness="1"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemsPanel>
@@ -51,62 +54,62 @@
                             <DataTemplate x:DataType="items:Book">
                                 <Border Width="104" Height="190" Margin="5"
                                         Padding="10" CornerRadius="5"
-                                        Background="#708090"
-                                        BorderBrush="#AAB7C2" BorderThickness="1">
+                                        Background="{DynamicResource MPLockerCard}"
+                                        BorderBrush="{DynamicResource MPLockerLine}" BorderThickness="1">
                                     <Grid RowDefinitions="Auto,*,Auto">
                                         <TextBlock Text="{Binding Type}"
                                                    FontSize="10" FontWeight="Bold"
-                                                   Foreground="White" />
+                                                   Foreground="{DynamicResource MPText}" />
                                         <TextBlock Grid.Row="1" Text="{Binding Name}"
                                                    FontSize="13" FontWeight="SemiBold"
                                                    TextWrapping="Wrap"
                                                    VerticalAlignment="Center"
-                                                   Foreground="White" />
+                                                   Foreground="{DynamicResource MPText}" />
                                         <TextBlock Grid.Row="2" Text="{Binding Id, StringFormat='#{0}'}"
                                                    FontSize="10" HorizontalAlignment="Right"
-                                                   Foreground="White" />
+                                                   Foreground="{DynamicResource MPText}" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <Border Grid.Row="2" Height="12" CornerRadius="3"
-                            Background="#AAB7C2" BorderBrush="#D5DDE3" BorderThickness="1" />
+                            Background="{DynamicResource MPLockerCard}" BorderBrush="{DynamicResource MPLockerLine}" BorderThickness="1" />
                 </Grid>
             </Border>
 
             <GridSplitter Grid.Column="1" ResizeDirection="Columns"
-                          ResizeBehavior="PreviousAndNext" Background="#40515D" />
+                          ResizeBehavior="PreviousAndNext" Background="{DynamicResource MPLockerLine}" />
 
-            <Border Grid.Column="2" Padding="16" CornerRadius="10" Background="#52616B">
+            <Border BorderThickness="1" BorderBrush="{DynamicResource MPLockerLine}" Grid.Column="2" Padding="16" CornerRadius="10" Background="{DynamicResource MPLockerPanel}">
                 <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{Binding SelectedBook.Name}"
                                    FontSize="20" FontWeight="SemiBold"
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="Read-only preview · source files are never executed"
-                                   FontSize="12" Foreground="#E1E7EC" />
+                                   FontSize="12" Foreground="{DynamicResource MPMuted}" />
                     </StackPanel>
                     <ScrollViewer Grid.Row="1"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Auto">
-                        <TextBox Text="{Binding PreviewText}"
+                        <TextBox BorderBrush="{DynamicResource MPLockerLine}" Text="{Binding PreviewText}"
                                  IsReadOnly="True"
                                  AcceptsReturn="True"
                                  TextWrapping="NoWrap"
                                  FontFamily="monospace"
                                  FontSize="13"
                                  Padding="12"
-                                 Background="#3E4B54"
-                                 Foreground="White"
-                                 BorderThickness="0" />
+                                 Background="{DynamicResource MPLockerPanel}"
+                                 Foreground="{DynamicResource MPText}"
+                                 BorderThickness="1" />
                     </ScrollViewer>
                     <StackPanel Grid.Row="2" Orientation="Horizontal"
                                 Spacing="8" HorizontalAlignment="Right">
-                        <Button Content="Download"
+                        <Button Classes="mpLocker" Content="Download"
                                 Click="OnDownloadBookClick"
                                 IsEnabled="{Binding HasSelectedBook}" />
-                        <Button Content="Delete"
+                        <Button Classes="mpLocker" Content="Delete"
                                 Command="{Binding DeleteBookCommand}"
                                 CommandParameter="{Binding SelectedBook}" />
                     </StackPanel>
@@ -115,7 +118,7 @@
         </Grid>
 
         <TextBlock Grid.Row="2" Text="{Binding StatusMessage}"
-                   FontSize="12" Foreground="#F2F5F7"
+                   FontSize="12" Foreground="{DynamicResource MPText}"
                    TextTrimming="CharacterEllipsis" />
     </Grid>
 </Window>

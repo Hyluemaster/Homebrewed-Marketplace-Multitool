@@ -8,7 +8,10 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Homebrewed_Marketplace_Multitool"
-        Background="Beige">
+        Foreground="{DynamicResource MPText}"
+        BorderBrush="{DynamicResource MPMainLine}"
+        BorderThickness="1"
+        Background="{DynamicResource MPMainPage}">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
@@ -16,8 +19,8 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <StackPanel VerticalAlignment="Center" Background="Bisque">
-        <Border Margin="5" CornerRadius="10" Background="BurlyWood">
+    <StackPanel VerticalAlignment="Center" Background="{DynamicResource MPMainPanel}">
+        <Border BorderThickness="1" BorderBrush="{DynamicResource MPMainLine}" Margin="5" CornerRadius="10" Background="{DynamicResource MPMainCard}">
             <Grid ColumnDefinitions="*,Auto,*">
             <TextBlock Text="{Binding Greeting}"
                 Margin="5"
@@ -25,7 +28,7 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Grid.ColumnSpan="3" />
-            <Button Grid.Column="2"
+            <Button Classes="mpUser" Grid.Column="2"
                 Content="Account"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
@@ -39,32 +42,32 @@
             Rows="2" Columns="3" Margin="5"
             HorizontalAlignment="Center"
             VerticalAlignment="Center">
-            <Button Content="Phone"
+            <Button Classes="mpPhone" Content="Phone"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"
                 Click="OnPhoneClick" />
-            <Button Content="Serial-Messenger"
+            <Button Classes="mpSerialMessenger" Content="Serial-Messenger"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"
                 Click="OnSerialMessengerClick" />
-            <Button Content="Locker"
+            <Button Classes="mpLocker" Content="Locker"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"
                 Click="OnLockerClick" />
-            <Button Content="Blackboard"
+            <Button Classes="mpBlackboard" Content="Blackboard"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"
                 Click="OnBlackboardClick" />
-            <Button Content="Store"
+            <Button Classes="mpStore" Content="Store"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"
                 Click="OnStoreClick" />
-            <Button Content="Library"
+            <Button Classes="mpLibrary" Content="Library"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 Width="230" Height="82"

@@ -9,7 +9,286 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="MPText" Color="#151820"/>
+                    <SolidColorBrush x:Key="MPMuted" Color="#394253"/>
+                    <SolidColorBrush x:Key="MPMainPage" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainPanel" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainCard" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainLine" Color="#D0D5DC"/>
+                    <SolidColorBrush x:Key="MPMainButton" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainInk" Color="#14161B"/>
+                    <SolidColorBrush x:Key="MPMainHover" Color="#E8E8E8"/>
+                    <SolidColorBrush x:Key="MPMainDown" Color="#D6D6D6"/>
+                    <SolidColorBrush x:Key="MPBlackboardPage" Color="#FCF8F1"/>
+                    <SolidColorBrush x:Key="MPBlackboardPanel" Color="#FEFDFB"/>
+                    <SolidColorBrush x:Key="MPBlackboardCard" Color="#FDFBF6"/>
+                    <SolidColorBrush x:Key="MPBlackboardLine" Color="#BFA379"/>
+                    <SolidColorBrush x:Key="MPBlackboardButton" Color="#F1DFC0"/>
+                    <SolidColorBrush x:Key="MPBlackboardInk" Color="#14161B"/>
+                    <SolidColorBrush x:Key="MPBlackboardHover" Color="#DBCBAF"/>
+                    <SolidColorBrush x:Key="MPBlackboardDown" Color="#CABBA1"/>
+                    <SolidColorBrush x:Key="MPLockerPage" Color="#F6F6F8"/>
+                    <SolidColorBrush x:Key="MPLockerPanel" Color="#FCFDFD"/>
+                    <SolidColorBrush x:Key="MPLockerCard" Color="#F9FAFB"/>
+                    <SolidColorBrush x:Key="MPLockerLine" Color="#969FAA"/>
+                    <SolidColorBrush x:Key="MPLockerButton" Color="#D6DAE0"/>
+                    <SolidColorBrush x:Key="MPLockerInk" Color="#14161B"/>
+                    <SolidColorBrush x:Key="MPLockerHover" Color="#C3C6CC"/>
+                    <SolidColorBrush x:Key="MPLockerDown" Color="#B4B7BC"/>
+                    <SolidColorBrush x:Key="MPLibraryPage" Color="#E7CFD3"/>
+                    <SolidColorBrush x:Key="MPLibraryPanel" Color="#F8F1F3"/>
+                    <SolidColorBrush x:Key="MPLibraryCard" Color="#F1E3E5"/>
+                    <SolidColorBrush x:Key="MPLibraryLine" Color="#651F31"/>
+                    <SolidColorBrush x:Key="MPLibraryButton" Color="#962F40"/>
+                    <SolidColorBrush x:Key="MPLibraryInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPLibraryHover" Color="#882B3A"/>
+                    <SolidColorBrush x:Key="MPLibraryDown" Color="#7E2736"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerPage" Color="#C6DCD3"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerPanel" Color="#EFF5F3"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerCard" Color="#DEEBE5"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerLine" Color="#034929"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerButton" Color="#08683F"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerHover" Color="#075F39"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerDown" Color="#075735"/>
+                    <SolidColorBrush x:Key="MPStorePage" Color="#C6DBEC"/>
+                    <SolidColorBrush x:Key="MPStorePanel" Color="#EFF5FA"/>
+                    <SolidColorBrush x:Key="MPStoreCard" Color="#DEEAF4"/>
+                    <SolidColorBrush x:Key="MPStoreLine" Color="#074079"/>
+                    <SolidColorBrush x:Key="MPStoreButton" Color="#0964AD"/>
+                    <SolidColorBrush x:Key="MPStoreInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPStoreHover" Color="#085B9D"/>
+                    <SolidColorBrush x:Key="MPStoreDown" Color="#085491"/>
+                    <SolidColorBrush x:Key="MPPhonePage" Color="#FFF7D4"/>
+                    <SolidColorBrush x:Key="MPPhonePanel" Color="#FFFDF3"/>
+                    <SolidColorBrush x:Key="MPPhoneCard" Color="#FFFAE6"/>
+                    <SolidColorBrush x:Key="MPPhoneLine" Color="#BC8907"/>
+                    <SolidColorBrush x:Key="MPPhoneButton" Color="#FFDB44"/>
+                    <SolidColorBrush x:Key="MPPhoneInk" Color="#14161B"/>
+                    <SolidColorBrush x:Key="MPPhoneHover" Color="#E8C73E"/>
+                    <SolidColorBrush x:Key="MPPhoneDown" Color="#D6B839"/>
+                    <SolidColorBrush x:Key="MPUserPage" Color="#D7CEDF"/>
+                    <SolidColorBrush x:Key="MPUserPanel" Color="#F4F1F6"/>
+                    <SolidColorBrush x:Key="MPUserCard" Color="#E8E2EC"/>
+                    <SolidColorBrush x:Key="MPUserLine" Color="#36164E"/>
+                    <SolidColorBrush x:Key="MPUserButton" Color="#532875"/>
+                    <SolidColorBrush x:Key="MPUserInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPUserHover" Color="#4C246A"/>
+                    <SolidColorBrush x:Key="MPUserDown" Color="#462262"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="MPText" Color="#F6F7FA"/>
+                    <SolidColorBrush x:Key="MPMuted" Color="#C2C7CF"/>
+                    <SolidColorBrush x:Key="MPMainPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPMainPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPMainCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPMainLine" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPMainInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPMainHover" Color="#505152"/>
+                    <SolidColorBrush x:Key="MPMainDown" Color="#696A6B"/>
+                    <SolidColorBrush x:Key="MPBlackboardPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPBlackboardPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPBlackboardCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPBlackboardLine" Color="#F2DEBC"/>
+                    <SolidColorBrush x:Key="MPBlackboardButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPBlackboardInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPBlackboardHover" Color="#484033"/>
+                    <SolidColorBrush x:Key="MPBlackboardDown" Color="#5D5240"/>
+                    <SolidColorBrush x:Key="MPLockerPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPLockerPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPLockerCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPLockerLine" Color="#D1D7DF"/>
+                    <SolidColorBrush x:Key="MPLockerButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPLockerInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPLockerHover" Color="#383C41"/>
+                    <SolidColorBrush x:Key="MPLockerDown" Color="#484D53"/>
+                    <SolidColorBrush x:Key="MPLibraryPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPLibraryPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPLibraryCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPLibraryLine" Color="#FF7382"/>
+                    <SolidColorBrush x:Key="MPLibraryButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPLibraryInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPLibraryHover" Color="#441720"/>
+                    <SolidColorBrush x:Key="MPLibraryDown" Color="#591C27"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerLine" Color="#48EC94"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerHover" Color="#063E26"/>
+                    <SolidColorBrush x:Key="MPSerialMessengerDown" Color="#054F2F"/>
+                    <SolidColorBrush x:Key="MPStorePage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPStorePanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPStoreCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPStoreLine" Color="#64C3FF"/>
+                    <SolidColorBrush x:Key="MPStoreButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPStoreInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPStoreHover" Color="#063051"/>
+                    <SolidColorBrush x:Key="MPStoreDown" Color="#053D69"/>
+                    <SolidColorBrush x:Key="MPPhonePage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPPhonePanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPPhoneCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPPhoneLine" Color="#FFDF49"/>
+                    <SolidColorBrush x:Key="MPPhoneButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPPhoneInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPPhoneHover" Color="#4F4109"/>
+                    <SolidColorBrush x:Key="MPPhoneDown" Color="#675407"/>
+                    <SolidColorBrush x:Key="MPUserPage" Color="#08090B"/>
+                    <SolidColorBrush x:Key="MPUserPanel" Color="#101114"/>
+                    <SolidColorBrush x:Key="MPUserCard" Color="#18191D"/>
+                    <SolidColorBrush x:Key="MPUserLine" Color="#C18BFF"/>
+                    <SolidColorBrush x:Key="MPUserButton" Color="#090A0C"/>
+                    <SolidColorBrush x:Key="MPUserInk" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MPUserHover" Color="#331A52"/>
+                    <SolidColorBrush x:Key="MPUserDown" Color="#411F6B"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
+        <Style Selector="Button.mpMain">
+            <Setter Property="Background" Value="{DynamicResource MPMainButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPMainInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPMainLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpMain:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPMainHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPMainLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPMainInk}"/>
+        </Style>
+        <Style Selector="Button.mpMain:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPMainDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPMainLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPMainInk}"/>
+        </Style>
+        <Style Selector="Button.mpBlackboard">
+            <Setter Property="Background" Value="{DynamicResource MPBlackboardButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPBlackboardInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPBlackboardLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpBlackboard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPBlackboardHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPBlackboardLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPBlackboardInk}"/>
+        </Style>
+        <Style Selector="Button.mpBlackboard:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPBlackboardDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPBlackboardLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPBlackboardInk}"/>
+        </Style>
+        <Style Selector="Button.mpLocker">
+            <Setter Property="Background" Value="{DynamicResource MPLockerButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLockerInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLockerLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpLocker:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPLockerHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLockerLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLockerInk}"/>
+        </Style>
+        <Style Selector="Button.mpLocker:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPLockerDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLockerLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLockerInk}"/>
+        </Style>
+        <Style Selector="Button.mpLibrary">
+            <Setter Property="Background" Value="{DynamicResource MPLibraryButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLibraryInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLibraryLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpLibrary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPLibraryHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLibraryLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLibraryInk}"/>
+        </Style>
+        <Style Selector="Button.mpLibrary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPLibraryDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPLibraryLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPLibraryInk}"/>
+        </Style>
+        <Style Selector="Button.mpSerialMessenger">
+            <Setter Property="Background" Value="{DynamicResource MPSerialMessengerButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPSerialMessengerInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPSerialMessengerLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpSerialMessenger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPSerialMessengerHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPSerialMessengerLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPSerialMessengerInk}"/>
+        </Style>
+        <Style Selector="Button.mpSerialMessenger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPSerialMessengerDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPSerialMessengerLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPSerialMessengerInk}"/>
+        </Style>
+        <Style Selector="Button.mpStore">
+            <Setter Property="Background" Value="{DynamicResource MPStoreButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPStoreInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPStoreLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpStore:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPStoreHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPStoreLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPStoreInk}"/>
+        </Style>
+        <Style Selector="Button.mpStore:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPStoreDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPStoreLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPStoreInk}"/>
+        </Style>
+        <Style Selector="Button.mpPhone">
+            <Setter Property="Background" Value="{DynamicResource MPPhoneButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPPhoneInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPPhoneLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpPhone:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPPhoneHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPPhoneLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPPhoneInk}"/>
+        </Style>
+        <Style Selector="Button.mpPhone:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPPhoneDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPPhoneLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPPhoneInk}"/>
+        </Style>
+        <Style Selector="Button.mpUser">
+            <Setter Property="Background" Value="{DynamicResource MPUserButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPUserInk}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPUserLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.mpUser:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPUserHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPUserLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPUserInk}"/>
+        </Style>
+        <Style Selector="Button.mpUser:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource MPUserDown}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MPUserLine}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MPUserInk}"/>
+        </Style>
     </Application.Styles>
 </Application>
